@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wikipedia Search</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="app__title">Wikipedia Search</h1>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off" novalidate>
+        <div class="search__field">
+          <input
+            type="text"
+            id="searchInput"
+            class="search__input"
+            placeholder="Search Wikipedia..."
+            aria-label="Search Wikipedia"
+            aria-autocomplete="list"
+            aria-controls="suggestions" />
+
+          <!-- Suggestion box: up to 3 results, filled after a 500ms debounce -->
+          <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+        </div>
+
+        <button type="submit" class="search__button" id="searchButton">Search</button>
+      </form>
+
+      <p class="search__validation" id="validation" role="alert" hidden></p>
+    </header>
+
+    <main class="app__main">
+      <!-- Loading state -->
+      <div class="loader" id="loader" hidden>
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <span id="loaderText">Loading…</span>
+      </div>
+
+      <!-- Error / feedback -->
+      <div class="message message--error" id="error" role="alert" hidden></div>
+
+      <!-- Results view -->
+      <section class="results" id="resultsView" hidden aria-label="Search results">
+        <h2 class="results__title">Search Results</h2>
+        <p class="results__meta" id="resultsMeta"></p>
+        <div class="results__grid" id="resultsGrid"></div>
+      </section>
+
+      <!-- Article view -->
+      <section class="article" id="articleView" hidden aria-label="Article">
+        <button type="button" class="back-button" id="backButton">&larr; Back to results</button>
+        <article class="article__card" id="articleCard"></article>
+      </section>
+    </main>
+  </div>
+
+  <!-- API layer, UI layer and controller are kept in separate files -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
