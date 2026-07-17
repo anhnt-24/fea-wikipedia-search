@@ -68,7 +68,10 @@ class WikipediaAPI {
     let data;
     try {
       data = await response.json();
-    } catch {
+    } catch (error) {
+      // Aborting mid-body rejects json() too — that is a cancellation, not a
+      // malformed response, so it must not surface as an error to the user.
+      if (error.name === "AbortError") throw error;
       throw new WikipediaApiError("Received an unreadable response from Wikipedia.", {
         kind: "parse",
       });
